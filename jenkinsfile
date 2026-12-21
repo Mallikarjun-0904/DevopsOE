@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "mallak0904/OEE"
+        DOCKER_IMAGE = "mallak0904/oee"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     }
 
