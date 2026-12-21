@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "mallak0904/practise"
+        DOCKER_IMAGE = "mallak0904/OEE"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     }
 
@@ -12,7 +12,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/Mallikarjun-0904/pract.git'
+                    url: 'https://github.com/Mallikarjun-0904/DevopsOE.git'
             }
         }
 
