@@ -7,19 +7,29 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="card">
+  <header class="topbar">
     <h1>Isosceles Triangle Checker</h1>
-    <p class="subtitle">Enter the three sides of the triangle and check the result.</p>
+    <p>Maven Project Frontend &bull; DevOps Open Ended Experiment</p>
+  </header>
 
-    <label>Side A <input type="number" id="sideA" placeholder="e.g. 5" min="0" step="any" /></label>
-    <label>Side B <input type="number" id="sideB" placeholder="e.g. 5" min="0" step="any" /></label>
-    <label>Side C <input type="number" id="sideC" placeholder="e.g. 8" min="0" step="any" /></label>
+  <main class="layout">
+    <section class="panel input-panel">
+      <h2>Enter Triangle Sides</h2>
+      <p class="subtitle">Enter the three sides of the triangle and check the result.</p>
+      <label>Side A <input type="number" id="sideA" placeholder="e.g. 20" min="0" step="any" /></label>
+      <label>Side B <input type="number" id="sideB" placeholder="e.g. 20" min="0" step="any" /></label>
+      <label>Side C <input type="number" id="sideC" placeholder="e.g. 10" min="0" step="any" /></label>
+      <button id="checkBtn">Check Triangle</button>
+      <div id="result" class="result">Result will appear here.</div>
+    </section>
 
-    <button id="checkBtn">Check Triangle</button>
-
-    <canvas id="triangleCanvas" width="360" height="240"></canvas>
-    <div id="result" class="result"></div>
+    <section class="panel diagram-panel">
+      <h2>Triangle Diagram</h2>
+      <canvas id="triangleCanvas" width="760" height="520"></canvas>
+    </section>
   </main>
+
+  <footer class="footer">Isosceles Triangle Checker &bull; Mallikarjun Mathapati, Muhammed Sulaimaan, M Abhilash</footer>
   <script src="script.js"></script>
 </body>
 </html>

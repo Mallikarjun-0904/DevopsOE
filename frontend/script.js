@@ -4,22 +4,30 @@ const ctx = canvas.getContext("2d");
 
 function drawTriangle(a, b, c) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  // Place side c as base, calculate top point using cosine rule
-  const scale = 280 / Math.max(a, b, c);
-  const base = c * scale;
   const x = ((b * b) - (a * a) + (c * c)) / (2 * c);
   const y = Math.sqrt(Math.max(0, b * b - x * x));
-  const x1 = (canvas.width - base) / 2, y1 = 200;
-  const x2 = x1 + base, y2 = 200;
-  const x3 = x1 + x * scale, y3 = 200 - y * scale;
+  const padding = 70;
+  const scaleX = (canvas.width - padding * 2) / Math.max(c, Math.abs(x), Math.abs(c - x), 1);
+  const scaleY = (canvas.height - padding * 2) / Math.max(y, 1);
+  const scale = Math.min(scaleX, scaleY);
+  const baseWidth = c * scale;
+  const height = y * scale;
+  const x1 = (canvas.width - baseWidth) / 2;
+  const y1 = canvas.height - padding;
+  const x2 = x1 + baseWidth;
+  const y2 = y1;
+  const x3 = x1 + x * scale;
+  const y3 = y1 - height;
+
   ctx.beginPath();
   ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath();
   ctx.fillStyle = "#bfdbfe"; ctx.fill();
-  ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 15px Arial";
-  ctx.fillText("A = " + a, (x2 + x3) / 2 + 8, (y2 + y3) / 2);
-  ctx.fillText("B = " + b, (x1 + x3) / 2 - 55, (y1 + y3) / 2);
-  ctx.fillText("C = " + c, (x1 + x2) / 2 - 25, y1 + 22);
+  ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.stroke();
+
+  ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 20px Arial";
+  ctx.fillText("A = " + a, (x2 + x3) / 2 + 14, (y2 + y3) / 2);
+  ctx.fillText("B = " + b, (x1 + x3) / 2 - 90, (y1 + y3) / 2);
+  ctx.fillText("C = " + c, (x1 + x2) / 2 - 35, y1 + 36);
 }
 
 document.getElementById("checkBtn").addEventListener("click", function () {
@@ -51,3 +59,6 @@ document.getElementById("checkBtn").addEventListener("click", function () {
   resultBox.innerHTML = "<b>" + type + "</b><br>Perimeter = " + perimeter.toFixed(2) +
     "<br>Area = " + area.toFixed(2) + " square units";
 });
+
+// Draw a sample triangle when page opens
+drawTriangle(20, 20, 10);
