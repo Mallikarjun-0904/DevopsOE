@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isosceles Triangle Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Isosceles Triangle Checker</h1>
+    <p class="subtitle">Enter the three sides of the triangle and check the result.</p>
+
+    <label>Side A <input type="number" id="sideA" placeholder="e.g. 5" min="0" step="any" /></label>
+    <label>Side B <input type="number" id="sideB" placeholder="e.g. 5" min="0" step="any" /></label>
+    <label>Side C <input type="number" id="sideC" placeholder="e.g. 8" min="0" step="any" /></label>
+
+    <button id="checkBtn">Check Triangle</button>
+
+    <canvas id="triangleCanvas" width="360" height="240"></canvas>
+    <div id="result" class="result"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
